@@ -16,3 +16,6 @@ The Supabase publishable key in app.js is designed for public clients. Never add
 
 ## Deploy
 The included GitHub Actions workflow publishes the repository root to GitHub Pages on pushes to main. In GitHub repository Settings → Pages, select **GitHub Actions** as the build and deployment source if it is not already selected.
+
+
+Deployment check: GitHub Pages is configured to deploy from GitHub Actions.
