@@ -6,3 +6,5 @@
 
 /* Let an expanded home section use the full grid width on phones */
 .tile-card:has(.tile[aria-expanded="true"]){grid-column:1/-1;width:100%}.tile-card:has(.tile[aria-expanded="true"]) .tile-content{width:100%;}.tile-card:has(.tile[aria-expanded="true"]) .content-panel{width:100%;}
+
+.tile-card.is-expanded{grid-column:1 / -1 !important;width:100% !important;min-width:0}.tile-card.is-expanded .tile-content{width:100% !important;}.tile-card.is-expanded .content-panel{width:100% !important;box-sizing:border-box}
