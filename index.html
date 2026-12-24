@@ -1,10 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f3f1"><meta name="description" content="Becoming Her — Faith, confidence, growth, and purpose."><title>Becoming Her</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><main id="app"><section class="auth-shell"><div class="brand-mark">✿</div><p class="eyebrow">A SPACE TO GROW INTO YOURSELF</p><h1>Becoming Her</h1><p class="tagline">Faith • Confidence • Growth • Purpose</p><div class="auth-card"><h2>Welcome back</h2><p class="muted">A little space just for you.</p><form id="login-form" onsubmit="event.preventDefault(); document.getElementById('auth-message').textContent='The app is still loading. Please refresh the page and try again.';"><label>Email address<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in <span>→</span></button></form><button class="text-button" id="reset-password">Forgot your password?</button><p id="auth-message" class="message" aria-live="polite"></p></div><p class="private-note">A private place to pause, reflect, and grow. ♡</p></section></main><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f3f1"><meta name="description" content="Becoming Her — Faith, confidence, growth, and purpose."><title>Becoming Her</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><main id="app"><section class="auth-shell"><div class="brand-mark">✿</div><p class="eyebrow">A SPACE TO GROW INTO YOURSELF</p><h1>Becoming Her</h1><p class="tagline">Faith • Confidence • Growth • Purpose</p><div class="auth-card"><h2>Welcome back</h2><p class="muted">A little space just for you.</p><form id="login-form" onsubmit="if(!window.becomingHerReady){event.preventDefault();document.getElementById('auth-message').textContent='The sign-in app did not finish starting. Please send a screenshot of this message.';}"><label>Email address<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in <span>→</span></button></form><button class="text-button" id="reset-password">Forgot your password?</button><p id="auth-message" class="message" aria-live="polite"></p></div><p class="private-note">A private place to pause, reflect, and grow. ♡</p></section></main><script>
 (function(){
   const message = document.getElementById('auth-message');
   const sources = [
     'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js',
     'https://unpkg.com/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js'
   ];
+  window.addEventListener('error', function(event) {
+    message.textContent = 'App loading error: ' + (event.message || 'a script failed to start') + '. Please send a screenshot of this message.';
+  });
   function loadSource(index) {
     if (index >= sources.length) {
       message.textContent = 'The sign-in service could not load. Check your internet connection, then refresh this page.';
@@ -19,8 +22,13 @@
       }
       const appScript = document.createElement('script');
       appScript.src = 'app.js';
+      appScript.onload = function() {
+        if (!window.becomingHerReady) {
+          message.textContent = 'The app script loaded but did not initialize. Please send a screenshot of this message.';
+        }
+      };
       appScript.onerror = function() {
-        message.textContent = 'The app could not finish loading. Please refresh this page.';
+        message.textContent = 'The app.js file could not be downloaded. Please send a screenshot of this message.';
       };
       document.body.appendChild(appScript);
     };
